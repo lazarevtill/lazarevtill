@@ -1,55 +1,40 @@
 # Anatoly (Till) Lazarev
 
-**Platform & MLOps engineer | Kubernetes, GPU infrastructure, model serving and reliability**
+**Platform & MLOps Engineer · GPU Infrastructure, Kubernetes & Model Serving**
 
-I build the platforms other engineers ship on. Based in Novi Sad, Serbia, with 7+ years of engineering experience across cloud infrastructure, DevOps and machine learning platforms.
+I build the platforms other engineers ship on. With 7+ years in infrastructure and DevOps, I now design and operate an ML platform at a fintech serving millions of users.
 
-[Website & portfolio](https://lazarev.cloud/work/) · [LinkedIn](https://www.linkedin.com/in/lazarevtill) · [Email](mailto:till@lazarev.cloud)
+Novi Sad, Serbia · [Portfolio](https://lazarev.cloud/work/) · [LinkedIn](https://www.linkedin.com/in/lazarevtill) · [Email](mailto:till@lazarev.cloud)
 
-## Production engineering
+## Engineering impact
 
-As the founding MLOps engineer at a fintech serving millions of users, I designed, implemented and operate its AWS-based ML platform, used across five team workspaces.
+- **ML platform:** founding MLOps engineer; built an end-to-end AWS platform spanning notebooks, training, tracking, registration and serving across five team workspaces. Fractional and multi-GPU allocation with HAMi across a growing, heterogeneous GPU fleet.
+- **Platform ownership:** previously led DevOps across 6+ teams, standardised multi-region Kubernetes and reduced allocated CPU and memory by ~10%.
+- **Cloud efficiency:** reduced AWS spend by over 50% and accelerated deployments by 60% in earlier roles.
+- **Reliability:** built observability infrastructure handling 150,000 metrics per second.
 
-- **ML lifecycle:** data access, notebooks, training, experiment tracking, model registration and serving with EKS, Kubeflow, MLflow and KServe.
-- **GPU capacity:** fractional GPU sharing and multi-GPU allocation for individual notebooks with HAMi across a growing, heterogeneous GPU fleet; quota-aware placement and on-demand GPU nodes.
-- **Developer experience:** an authenticated Python SDK and CLI for researchers, without requiring cluster credentials.
-- **Platform reliability:** versioned model deployment, team isolation, identity-based access and GitOps delivery.
+## Open-source contributions
 
-Previously, as DevOps Manager, I standardised multi-region Kubernetes infrastructure for six or more teams and reduced allocated CPU and memory by approximately 10%. Earlier work includes reducing AWS spend by over 50%, accelerating deployments by 60%, and building observability infrastructure handling 150,000 metrics per second.
+Selected merged pull requests to upstream projects:
 
-## Selected upstream contributions
+- **MLflow:** [3N+1 SQL queries → 4 per page](https://github.com/mlflow/mlflow/pull/25983); [fixed metric-filtered pagination that could drop matching models](https://github.com/mlflow/mlflow/pull/26057).
+- **MLflow OIDC Auth:** [UI API route aliases](https://github.com/mlflow-oidc/mlflow-oidc-auth/pull/303); [eliminated unnecessary response re-encoding](https://github.com/mlflow-oidc/mlflow-oidc-auth/pull/371).
+- **JetBrains ThinkRail:** [custom model endpoint thinking controls](https://github.com/JetBrains/thinkrail/pull/1132).
+- **Coucou:** [preserve edits on failed saves](https://github.com/Louis-CFM/coucou/pull/1003); [native Markdown export](https://github.com/Louis-CFM/coucou/pull/1007).
 
-These are changes accepted by other projects, not just personal forks.
+In review: [MLflow #26060](https://github.com/mlflow/mlflow/pull/26060) — optional omission of metric values. Synthetic warm SQLite benchmark (28 models, 20,720 metric values): median protobuf/JSON serialization **235.2 → 1.1 ms**; store queries unchanged. Not an end-to-end production benchmark.
 
-| Project | Contribution | Status |
-| --- | --- | --- |
-| MLflow | [Batch relationship loading in logged-model search](https://github.com/mlflow/mlflow/pull/25983) — 3N+1 SQL queries reduced to four per page | Merged |
-| MLflow | [Correct metric-filtered pagination](https://github.com/mlflow/mlflow/pull/26057) — prevent duplicate join rows from truncating pages and dropping matching models | Merged |
-| MLflow OIDC Auth | [Support UI API route aliases](https://github.com/mlflow-oidc/mlflow-oidc-auth/pull/303) | Merged |
-| MLflow OIDC Auth | [Avoid unnecessary response re-encoding](https://github.com/mlflow-oidc/mlflow-oidc-auth/pull/371) — skip conversion when no filtering is needed | Merged |
-| JetBrains ThinkRail | [Respect thinking controls for custom model endpoints](https://github.com/JetBrains/thinkrail/pull/1132) | Merged |
-| Coucou | [Preserve user edits after failed saves](https://github.com/Louis-CFM/coucou/pull/1003) and [improve native Markdown export](https://github.com/Louis-CFM/coucou/pull/1007) | Merged |
+## Featured projects
 
-**Open work:** [MLflow #26060](https://github.com/mlflow/mlflow/pull/26060) proposes optional omission of metric values. In a synthetic warm SQLite benchmark (28 models, 20,720 metric values), median protobuf/JSON serialization fell from 235.2 ms to 1.1 ms, with payload size reduced from 7.81 MB to 20.65 KB. Store queries were unchanged; these are not end-to-end production latency numbers.
-
-## Selected projects
-
-| Project | What it demonstrates |
+| Project | Engineering focus |
 | --- | --- |
-| [Morgan](https://github.com/lazarevtill/Morgan) | Project-scoped AI memory with hybrid SQLite retrieval, source provenance, dated facts and explicit MCP project context. Python, SQLite, MCP. |
-| [ServerGlass](https://github.com/lazarevtill/ServerGlass) | Agentless cross-platform server monitoring, using a shared Rust core and a tested single-round-trip refresh. |
-| [Strix Halo LLM](https://github.com/lazarevtill/strix-halo-llm) | Local inference benchmarking on AMD Strix Halo, with documented measurement mistakes and reproducible evaluation methodology. Windows results are measured; Linux and macOS ports remain unproven. |
-| [Heimdall](https://github.com/lazarevtill/heimdall) | Deterministic infrastructure observability with a separate local-model analysis tier; alerts do not depend on model output. Go. |
-| [Commitsmith](https://github.com/lazarevtill/Commitsmith) | VS Code and Cursor extension for generating reviewable commit messages from diffs using local or compatible remote models. |
-| [Smith](https://github.com/lazarevtill/Smith) | Native Rust/Slint local AI workspace, under active development; macOS exercised, Windows/Linux build CI but runtime qualification ongoing. |
+| [Morgan](https://github.com/lazarevtill/Morgan) | Project-scoped AI memory: hybrid SQLite retrieval, provenance and dated facts through CLI/MCP. |
+| [ServerGlass](https://github.com/lazarevtill/ServerGlass) | Cross-platform server monitoring with a shared Rust core and a tested single-round-trip refresh. |
+| [Strix Halo LLM](https://github.com/lazarevtill/strix-halo-llm) | Measured local inference and reproducible benchmarking on AMD Strix Halo. Windows measured; Linux/macOS ports unproven. |
+| [Heimdall](https://github.com/lazarevtill/heimdall) | Deterministic infrastructure observability, with local-model analysis separated from alerting. |
 
-My [self-hosted infrastructure](https://lazarev.cloud/work/) is a separate personal proving ground for Proxmox, OpenTofu, private CI/CD, identity, observability and local ML workloads.
+Also building [Commitsmith](https://github.com/lazarevtill/Commitsmith) (editor tooling) and [Smith](https://github.com/lazarevtill/Smith) (native local AI workspace, in development).
 
-## Technical focus
+**Core stack:** Kubernetes · AWS/EKS · Kubeflow · MLflow · KServe · HAMi · OpenTofu · Python · Go · Rust
 
-- **ML infrastructure:** Kubeflow, MLflow, KServe, HAMi, NVIDIA GPUs, local inference.
-- **Platform engineering:** Kubernetes, EKS, AWS, Linux, OpenTofu/Terraform, Helm, Argo CD, GitLab CI.
-- **Reliability and security:** Prometheus, Grafana, OpenTelemetry, Vault, Keycloak, Istio, Kyverno.
-- **Languages:** Python, Go, Rust, Bash.
-
-I care about reproducible measurements, clear operational boundaries, and software that works for the people who use it.
+[More about my work and self-hosted infrastructure →](https://lazarev.cloud/work/)
