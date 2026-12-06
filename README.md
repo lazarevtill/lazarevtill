@@ -1,118 +1,55 @@
-<div align="center">
-
-`// platform & MLOps engineer`
-
 # Anatoly (Till) Lazarev
 
-**I build the platforms other engineers ship on** — ML infrastructure, Kubernetes, GPU, and the security underneath.
+**Platform & MLOps engineer | Kubernetes, GPU infrastructure, model serving and reliability**
 
-[![Website](https://img.shields.io/badge/lazarev.cloud-0b0b0b?style=flat-square&logo=icloud&logoColor=white)](https://lazarev.cloud)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0b0b0b?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/lazarevtill)
-[![Email](https://img.shields.io/badge/till@lazarev.cloud-0b0b0b?style=flat-square&logo=maildotru&logoColor=white)](mailto:till@lazarev.cloud)
-[![Location](https://img.shields.io/badge/Novi%20Sad,%20Serbia-0b0b0b?style=flat-square&logo=googlemaps&logoColor=white)](#)
+I build the platforms other engineers ship on. Based in Novi Sad, Serbia, with 7+ years of engineering experience across cloud infrastructure, DevOps and machine learning platforms.
 
-</div>
+[Website & portfolio](https://lazarev.cloud/work/) · [LinkedIn](https://www.linkedin.com/in/lazarevtill) · [Email](mailto:till@lazarev.cloud)
 
----
+## Production engineering
 
-Platform and MLOps engineer, 7+ years. Founding MLOps hire at a fintech serving millions of users, where I designed and built the company's ML platform and still run it as its sole engineer — from the EKS clusters and H100s up to the SDK its users write code against.
+As the founding MLOps engineer at a fintech serving millions of users, I designed, implemented and operate its AWS-based ML platform, used across five team workspaces.
 
-The systems on this profile are mine: designed, built and operated end to end, not by a company. Most of my day-to-day code lives on a self-hosted GitLab behind [lazarev.cloud](https://lazarev.cloud); this is the public slice.
+- **ML lifecycle:** data access, notebooks, training, experiment tracking, model registration and serving with EKS, Kubeflow, MLflow and KServe.
+- **GPU capacity:** fractional GPU sharing and multi-GPU allocation for individual notebooks with HAMi across eight NVIDIA H100s; quota-aware placement and on-demand GPU nodes.
+- **Developer experience:** an authenticated Python SDK and CLI for researchers, without requiring cluster credentials.
+- **Platform reliability:** versioned model deployment, team isolation, identity-based access and GitOps delivery.
 
-## What I work on
+Previously, as DevOps Manager, I standardised multi-region Kubernetes infrastructure for six or more teams and reduced allocated CPU and memory by approximately 10%. Earlier work includes reducing AWS spend by over 50%, accelerating deployments by 60%, and building observability infrastructure handling 150,000 metrics per second.
 
-**ML platform, at work.** Built from zero: Snowflake and S3 data through notebooks, training, benchmarking and versioning to a served model — Kubeflow, MLflow, KServe, Langfuse and Label Studio on EKS, behind Keycloak SSO and delivered by Argo CD. Five team workspaces run on it.
+## Selected upstream contributions
 
-Two parts I'd point at:
+These are changes accepted by other projects, not just personal forks.
 
-- **Serving with provenance, no tenant credentials.** A custom KServe storage container resolves an `mlflow://` reference through the tracking server using the team's own token, so no object-storage keys exist in tenant namespaces — with a Kyverno admission policy requiring every InferenceService to reference a registered model version.
-- **An SDK, CLI and MCP server.** One authenticated entry point for notebooks, training, the registry, serving and status — usable from a laptop over OIDC with no kubeconfig. State-changing operations sit behind an explicit opt-in, because an agent that can redeploy production by accident is a design mistake, not a feature.
+| Project | Contribution | Status |
+| --- | --- | --- |
+| MLflow | [Batch relationship loading in logged-model search](https://github.com/mlflow/mlflow/pull/25983) — 3N+1 SQL queries reduced to four per page | Merged |
+| MLflow | [Correct metric-filtered pagination](https://github.com/mlflow/mlflow/pull/26057) — prevent duplicate join rows from truncating pages and dropping matching models | Merged |
+| MLflow OIDC Auth | [Support UI API route aliases](https://github.com/mlflow-oidc/mlflow-oidc-auth/pull/303) | Merged |
+| MLflow OIDC Auth | [Avoid unnecessary response re-encoding](https://github.com/mlflow-oidc/mlflow-oidc-auth/pull/371) — skip conversion when no filtering is needed | Merged |
+| JetBrains ThinkRail | [Respect thinking controls for custom model endpoints](https://github.com/JetBrains/thinkrail/pull/1132) | Merged |
+| Coucou | [Preserve user edits after failed saves](https://github.com/Louis-CFM/coucou/pull/1003) and [improve native Markdown export](https://github.com/Louis-CFM/coucou/pull/1007) | Merged |
 
-GPU capacity runs on HAMi sharing over 8×H100, with selectable VRAM slices and admission-time quota checks that refuse with the actual numbers instead of hanging.
+**Open work:** [MLflow #26060](https://github.com/mlflow/mlflow/pull/26060) proposes optional omission of metric values. In a synthetic warm SQLite benchmark (28 models, 20,720 metric values), median protobuf/JSON serialization fell from 235.2 ms to 1.1 ms, with payload size reduced from 7.81 MB to 20.65 KB. Store queries were unchanged; these are not end-to-end production latency numbers.
 
-## Things I've built
+## Selected projects
 
-<table>
-<tr><td width="50%" valign="top">
+| Project | What it demonstrates |
+| --- | --- |
+| [Morgan](https://github.com/lazarevtill/Morgan) | Project-scoped AI memory with hybrid SQLite retrieval, source provenance, dated facts and explicit MCP project context. Python, SQLite, MCP. |
+| [ServerGlass](https://github.com/lazarevtill/ServerGlass) | Agentless cross-platform server monitoring, using a shared Rust core and a tested single-round-trip refresh. |
+| [Strix Halo LLM](https://github.com/lazarevtill/strix-halo-llm) | Local inference benchmarking on AMD Strix Halo, with documented measurement mistakes and reproducible evaluation methodology. Windows results are measured; Linux and macOS ports remain unproven. |
+| [Heimdall](https://github.com/lazarevtill/heimdall) | Deterministic infrastructure observability with a separate local-model analysis tier; alerts do not depend on model output. Go. |
+| [Commitsmith](https://github.com/lazarevtill/Commitsmith) | VS Code and Cursor extension for generating reviewable commit messages from diffs using local or compatible remote models. |
+| [Smith](https://github.com/lazarevtill/Smith) | Native Rust/Slint local AI workspace, under active development; macOS exercised, Windows/Linux build CI but runtime qualification ongoing. |
 
-### [ServerGlass](https://github.com/lazarevtill/ServerGlass)
+My [self-hosted infrastructure](https://lazarev.cloud/work/) is a separate personal proving ground for Proxmox, OpenTofu, private CI/CD, identity, observability and local ML workloads.
 
-Agentless SSH server monitoring for macOS, iOS, Android, Windows and Linux. One Rust core owns the parsing, scheduling, rate maths and health verdicts; each platform contributes only a view.
+## Technical focus
 
-A full refresh costs exactly **one** network round trip however many collectors are enabled — and a test fails if that ever stops being true. Nothing is installed, written or modified on a monitored host; no sample ever reaches disk.
+- **ML infrastructure:** Kubeflow, MLflow, KServe, HAMi, NVIDIA GPUs, local inference.
+- **Platform engineering:** Kubernetes, EKS, AWS, Linux, OpenTofu/Terraform, Helm, Argo CD, GitLab CI.
+- **Reliability and security:** Prometheus, Grafana, OpenTelemetry, Vault, Keycloak, Istio, Kyverno.
+- **Languages:** Python, Go, Rust, Bash.
 
-`Rust · SwiftUI · Kotlin · GTK4 · WinUI 3 · UniFFI`
-
-</td><td width="50%" valign="top">
-
-### [Morgan](https://github.com/lazarevtill/Morgan)
-
-A project-scoped memory for AI tools, consolidated into dated facts by a local model. Tell it something from any repository; any MCP client recalls it, scoped to the repo it is working in.
-
-Hybrid recall (sqlite-vec + FTS5, Cyrillic-aware) fused by reciprocal rank, facts with validity intervals rather than overwrites, and a labelled probe suite that scores recall@k instead of assuming it works.
-
-`Python · SQLite · MCP · llama.cpp · RAG`
-
-</td></tr>
-<tr><td width="50%" valign="top">
-
-### [strix-halo-llm](https://github.com/lazarevtill/strix-halo-llm)
-
-Measured llama.cpp tuning for AMD Strix Halo — the real memory ceiling (~109 GB, not the 96 GB the BIOS implies), the flags that matter, and five "obvious" optimisations that measurement killed.
-
-Shipped with the eval harness and a catalogue of fourteen harness bugs, each with the believable wrong number it produced. When the suites turned out to be measuring the tasks instead of the models, the numbers were withdrawn rather than published.
-
-`PowerShell · Python · Vulkan · benchmarking`
-
-</td><td width="50%" valign="top">
-
-### [lazarev.cloud](https://lazarev.cloud)
-
-My own production platform: a 9-node Proxmox cluster with NVIDIA GPU and Ryzen AI NPU passthrough for local ML workloads, fully infrastructure-as-code across 11 OpenTofu providers.
-
-Vault internal PKI and SSO everywhere, a self-hosted CI/CD supply chain (GitLab, Harbor, Nexus, Renovate), Prometheus/Grafana observability, 3-2-1 backups.
-
-`Proxmox · OpenTofu · Vault · GitLab CI · Harbor`
-
-</td></tr>
-</table>
-
-Also: [fingerprint-manager](https://github.com/lazarevtill/fingerprint-manager), a Qt desktop front end for `fprintd`.
-
-## Upstream contributions
-
-Fixes I found while running the ML platform I built in production, sent back to the projects it is built on.
-
-| Project | Change | Status |
-|---|---|---|
-| **MLflow** | [Eagerly load tags, params and metrics in `search_logged_models`](https://github.com/mlflow/mlflow/pull/25983) — one page cost 3N+1 queries (~300 round trips at the default page size); now a constant number | ✅ merged |
-| **MLflow** | [Stop a metric filter from shrinking `search_logged_models` pages](https://github.com/mlflow/mlflow/pull/26057) — the filter join duplicated rows before `LIMIT`, so filtered pages came back short | ✅ merged |
-| **MLflow** | [Let `search_logged_models` callers skip metric values](https://github.com/mlflow/mlflow/pull/26060) — measured on a real experiment: 900 ms / 7.15 MB → 12.9 ms / 0.01 MB for the runs table | 🔄 in review |
-| **mlflow-oidc-auth** | [Serve plugin endpoints under `/ajax-api` as well as `/api`](https://github.com/mlflow-oidc/mlflow-oidc-auth/pull/303) — the MLflow UI got 404s from the auth plugin | ✅ merged |
-| **mlflow-oidc-auth** | [Skip the protobuf round-trip when a logged-model page needs no filtering](https://github.com/mlflow-oidc/mlflow-oidc-auth/pull/371) | ✅ merged |
-| **Kubeflow Pipelines** | [Make the compiled-template Istio sidecar default configurable](https://github.com/kubeflow/pipelines/pull/14468) — on STRICT mTLS meshes no pipeline could run | 🔄 in review |
-
-## Background
-
-Seven years of secure, scalable platforms across bare-metal Linux and AWS. Before the founding MLOps role I was DevOps Manager at the same fintech, standardising Kubernetes across multi-region clusters for 6+ teams and cutting allocated CPU and memory by ~10%. Earlier: a 50%+ cut in company-wide AWS spend and 60% faster deployments at a Dubai real-estate group, and observability handling 150,000 metrics per second at a US e-commerce company.
-
-## Toolbox
-
-<div align="center">
-
-`Kubernetes (EKS & bare-metal)` `Kubeflow` `MLflow` `KServe` `Istio` `Kyverno` `HAMi / NVIDIA H100`
-`AWS` `Snowflake` `OpenTofu / Terraform` `Helm` `Argo CD` `GitLab CI` `Proxmox`
-`HashiCorp Vault (PKI/OIDC)` `Keycloak` `CrowdSec` `Prometheus / VictoriaMetrics / Grafana` `OpenTelemetry`
-`Python` `Go` `Rust` `Bash` `Linux` `Cisco networking`
-
-</div>
-
----
-
-<div align="center">
-
-[lazarev.cloud](https://lazarev.cloud) · [LinkedIn](https://www.linkedin.com/in/lazarevtill) · till@lazarev.cloud
-
-*Just a man with servers and ideas.*
-
-</div>
+I care about reproducible measurements, clear operational boundaries, and software that works for the people who use it.
