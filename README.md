@@ -2,13 +2,13 @@
 
 **Platform & MLOps Engineer · GPU Infrastructure, Kubernetes & Model Serving**
 
-I build the platforms other engineers ship on. With 7+ years in infrastructure and DevOps, I now design and operate an ML platform at a fintech serving millions of users.
+I build the platforms other engineers ship on. With 7+ years in infrastructure and DevOps, I architected, built and launched the ML platform at a fintech serving millions of users, and continue to operate and maintain it as its sole MLOps engineer.
 
 Novi Sad, Serbia · [Portfolio](https://lazarev.cloud/work/) · [LinkedIn](https://www.linkedin.com/in/lazarevtill) · [Email](mailto:till@lazarev.cloud)
 
 ## Engineering impact
 
-- **ML platform:** founding MLOps engineer; built an end-to-end AWS platform spanning notebooks, training, tracking, registration and serving across five team workspaces. Fractional and multi-GPU allocation with HAMi across a growing, heterogeneous GPU fleet.
+- **ML platform architecture:** as the founding MLOps engineer and architect of the platform, I own the end-to-end AWS ML lifecycle spanning notebooks, training, tracking, registration and serving across five team workspaces. Fractional and multi-GPU allocation with HAMi across a growing, heterogeneous GPU fleet.
 - **Platform ownership:** previously led DevOps across 6+ teams, standardised multi-region Kubernetes and reduced allocated CPU and memory by ~10%.
 - **Cloud efficiency:** reduced AWS spend by over 50% and accelerated deployments by 60% in earlier roles.
 - **Reliability:** built observability infrastructure handling 150,000 metrics per second.
