@@ -11,7 +11,7 @@ I build the platforms other engineers ship on. Based in Novi Sad, Serbia, with 7
 As the founding MLOps engineer at a fintech serving millions of users, I designed, implemented and operate its AWS-based ML platform, used across five team workspaces.
 
 - **ML lifecycle:** data access, notebooks, training, experiment tracking, model registration and serving with EKS, Kubeflow, MLflow and KServe.
-- **GPU capacity:** fractional GPU sharing and multi-GPU allocation for individual notebooks with HAMi across eight NVIDIA H100s; quota-aware placement and on-demand GPU nodes.
+- **GPU capacity:** fractional GPU sharing and multi-GPU allocation for individual notebooks with HAMi across a growing, heterogeneous GPU fleet; quota-aware placement and on-demand GPU nodes.
 - **Developer experience:** an authenticated Python SDK and CLI for researchers, without requiring cluster credentials.
 - **Platform reliability:** versioned model deployment, team isolation, identity-based access and GitOps delivery.
 
