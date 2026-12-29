@@ -22,7 +22,7 @@ Selected merged pull requests to upstream projects:
 - **JetBrains ThinkRail:** [custom model endpoint thinking controls](https://github.com/JetBrains/thinkrail/pull/1132).
 - **Coucou:** [preserve edits on failed saves](https://github.com/Louis-CFM/coucou/pull/1003); [native Markdown export](https://github.com/Louis-CFM/coucou/pull/1007).
 
-In review: [MLflow #26060](https://github.com/mlflow/mlflow/pull/26060) — optional omission of metric values. Synthetic warm SQLite benchmark (28 models, 20,720 metric values): median protobuf/JSON serialization **235.2 → 1.1 ms**; store queries unchanged. Not an end-to-end production benchmark.
+Closed without merge (experiment): [MLflow #26060](https://github.com/mlflow/mlflow/pull/26060) — optional omission of metric values. Synthetic warm SQLite benchmark (28 models, 20,720 metric values): median protobuf/JSON serialization **235.2 → 1.1 ms**; store queries unchanged. Not an end-to-end production benchmark.
 
 ## Featured projects
 
